@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  dynamodb-local:
+    image: amazon/dynamodb-local:latest
+    container_name: dynamodb-local
+    command: "-jar DynamoDBLocal.jar -sharedDb -inMemory"
+    ports:
+      - "8000:8000"
+    working_dir: /home/dynamodblocal
+    
+  events:
+    build: ./list
+    container_name: list
+    ports:
+      - "3005:3005"
+    environment:
+      - AWS_REGION=us-east-1
+      - AWS_ENDPOINT=http://dynamodb-local:8000
+      - AWS_ACCESS_KEY_ID=dummy
+      - AWS_SECRET_ACCESS_KEY=dummy
+      - EVENTS_TABLE_NAME=Events
+      - CART_TABLE_NAME=Cart
+      - EVENT_PORT=3005
+    depends_on:
+      - dynamodb-local
+    restart: on-failure
+    links:
+      - dynamodb-local

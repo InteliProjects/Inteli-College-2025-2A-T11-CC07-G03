@@ -1,0 +1,45 @@
+services:
+  register_user:
+    build: ./register
+    container_name: register
+    ports:
+      - "3001:3001"
+    env_file:
+      - ./.env
+  login:
+    build: ./login
+    container_name: login
+    ports:
+      - "3002:3002"
+    env_file:
+      - ./.env
+  delete_user:
+    build: ./delete-user
+    container_name: delete_user
+    ports:
+      - "3003:3003"
+    env_file:
+      - ./.env
+  forgot_password:
+    build: ./forgot-password
+    container_name: forgot_password
+    ports:
+      - "3004:3004"
+    env_file:
+      - ./.env
+
+  db:
+    image: postgres:15
+    container_name: postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+      POSTGRES_DB: test-database-auth
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
+

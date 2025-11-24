@@ -1,0 +1,62 @@
+# Docker Compose para ambiente de desenvolvimento
+#
+# Este arquivo orquestra os serviços backend da aplicação
+# em ambiente de desenvolvimento com banco PostgreSQL local.
+#
+# Serviços incluídos:
+# - postgres: Banco de dados PostgreSQL local
+# - app: Aplicação Flask API (exposta na porta 8000)
+#
+# Autor: Grupo 03 - CC07 - 2025-2A-T11
+# Data: Agosto 2025
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: pulse_dev_postgres
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=G03CC07T11
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - backend-dev-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: pulse_dev_backend
+    restart: unless-stopped
+    environment:
+      - DB_HOST=postgres
+      - DB_USER=postgres
+      - DB_PASSWORD=G03CC07T11
+      - DB_NAME=postgres
+      - DB_PORT=5432
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app/app
+      - ./wsgi.py:/app/wsgi.py
+      - ./app/migrations/seed.py:/app/seed.py
+    command: gunicorn --bind 0.0.0.0:8000 --reload wsgi:app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - backend-dev-net
+
+volumes:
+  postgres_data:
+
+networks:
+  backend-dev-net:
+    driver: bridge

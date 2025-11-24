@@ -1,0 +1,13 @@
+/node_modules
+/login/node_modules
+/apps/*/node_modules
+/apps/*/*/node_modules
+/apps/*/node_modules
+/apps/*/*/venv
+/apps/*/venv
+/venv
+/.venv
+/delete-user/node_modules
+/forgot-password/node_modules
+/reset-password/node_modules
+/register/node_modules

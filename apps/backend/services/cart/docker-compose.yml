@@ -1,0 +1,53 @@
+version: '3.9'
+
+services:
+  cart-add:
+    build: ./add
+    container_name: cart-add
+    ports:
+      - "3007:3007"
+    env_file:
+      - ./.env
+    restart: unless-stopped
+
+  cart-list:
+    build: ./list
+    container_name: cart-list
+    ports:
+      - "3008:3008"
+    env_file:
+      - ./.env
+    restart: unless-stopped
+
+  cart-update:
+    build: ./update
+    container_name: cart-update
+    ports:
+      - "3009:3009"
+    env_file:
+      - ./.env
+    restart: unless-stopped
+
+  cart-remove:
+    build: ./remove
+    container_name: cart-remove
+    ports:
+      - "3010:3010"
+    env_file:
+      - ./.env
+    restart: unless-stopped
+
+  db:
+    image: postgres:15
+    container_name: postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: eventpostgres
+      POSTGRES_DB: event-db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

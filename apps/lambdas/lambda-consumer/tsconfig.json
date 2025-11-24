@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS", // Mantém CommonJS para compatibilidade com a Lambda
+    "moduleResolution": "node", // Resolve o problema de import/require
+    "lib": ["ES2020"], // Define as bibliotecas padrão, sem incluir 'dom'
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "types": ["node"] // Especifica que estamos em um ambiente Node.js
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules"]
+}

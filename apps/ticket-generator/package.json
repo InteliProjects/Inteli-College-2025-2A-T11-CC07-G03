@@ -1,0 +1,20 @@
+{
+  "name": "ticket-generator-script",
+  "version": "1.0.0",
+  "description": "Script para criar ingressos em lote no DynamoDB",
+  "main": "create-tickets.js",
+  "scripts": {
+    "start": "npx ts-node create-tickets.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.525.0",
+    "@aws-sdk/lib-dynamodb": "^3.525.0",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.25",
+    "@types/uuid": "^9.0.8",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.2"
+  }
+}

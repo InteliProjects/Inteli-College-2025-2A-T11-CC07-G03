@@ -1,0 +1,75 @@
+# Test coverage artifacts
+**/coverage/
+**/coverage/**
+**/lcov-report/
+**/coverage-final.json
+**/clover.xml
+
+# Dependency directories
+/node_modules
+/apps/**/node_modules/
+/apps/**/node_modules/
+/apps/*/*/.venv
+/apps/*/venv
+/.venv
+/.tools/
+/.tools/
+
+# Vite and Python build outputs
+/dist
+/build
+/apps/*/dist
+/apps/*/__pycache__/
+/apps/*/*/__pycache__/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# Coverage
+/coverage
+
+# Editor and IDE settings
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# npm / yarn / pnpm log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Other project-specific files
+.cache
+.nuxt
+.next
+.tmp
+.yarn
+
+# Infra/Lambda build artifacts
+deployments/
+apps/**/deployments/
+apps/infra/deployments/
+
+# Terraform local artifacts
+**/.terraform/
+**/terraform.tfstate.d/
+*.tfstate
+*.tfstate.*
+*.tfplan
+# Optional crash logs
+**/crash.log
+**/crash.*.log
+# Note: this repo ignores all .hcl files, which covers .terraform.lock.hcl
+*.hcl

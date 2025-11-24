@@ -1,0 +1,59 @@
+services:
+  dynamodb-local:
+    image: amazon/dynamodb-local:latest
+    container_name: dynamodb-local
+    ports:
+      - "8000:8000"
+    command: "-jar DynamoDBLocal.jar -sharedDb -inMemory"
+    networks:
+      - auth-network
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 2 bash -c '</dev/tcp/localhost/8000' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  register:
+    build:
+      context: ./register
+      dockerfile: Dockerfile
+    container_name: register
+    ports:
+      - "3001:3001"
+    environment:
+      - AWS_REGION=us-east-1
+      - AWS_ENDPOINT=http://dynamodb-local:8000
+      - AWS_ACCESS_KEY_ID=dummy
+      - AWS_SECRET_ACCESS_KEY=dummy
+      - USERS_TABLE_NAME=Users
+      - REGISTER_PORT=3001
+    depends_on:
+      dynamodb-local:
+        condition: service_healthy
+    networks:
+      - auth-network
+
+  login:
+    build:
+      context: ./login
+      dockerfile: Dockerfile
+    container_name: login
+    ports:
+      - "3002:3002"
+    environment:
+      - AWS_REGION=us-east-1
+      - AWS_ENDPOINT=http://dynamodb-local:8000
+      - AWS_ACCESS_KEY_ID=dummy
+      - AWS_SECRET_ACCESS_KEY=dummy
+      - USERS_TABLE_NAME=Users
+      - LOGIN_PORT=3002
+    depends_on:
+      dynamodb-local:
+        condition: service_healthy
+    networks:
+      - auth-network
+
+networks:
+  auth-network:
+    driver: bridge

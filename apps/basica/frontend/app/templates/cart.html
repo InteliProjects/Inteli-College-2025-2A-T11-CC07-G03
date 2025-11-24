@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carrinho | Pulse Stage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&d    // Função para finalizar compra
+    function checkout() {
+      const checkoutBtn = document.querySelector('.checkout-btn');
+      if (checkoutBtn.disabled) {
+        alert('Adicione itens ao carrinho para finalizar a compra!');
+        return;
+      }
+      alert('Funcionalidade de checkout será implementada em breve!');
+    }ay=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#6a2cff;          /* roxo vivo */
+      --brand-ink:#21024a;      /* roxo escuro (header) */
+      --accent:#ff3eb5;         /* rosa ícones */
+      --bg:#ffffff;             /* fundo */
+      --ink:#14121f;            /* texto */
+      --muted:#6b6b7a;          /* texto secundário */
+      --card:#f6f4ff;           /* fundo carta leve */
+      --radius:18px;
+      --shadow:0 8px 30px rgba(20,10,50,.08);
+    }
+
+    * { box-sizing: border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background:var(--bg); color:var(--ink);
+    }
+
+    /* Header - Idêntico ao events.html */
+    .topbar{
+      background:var(--brand-ink);
+      color:#fff; height:64px; display:flex; align-items:center; justify-content:center; position:sticky; top:0; z-index:5;
+      box-shadow:0 2px 0 rgba(0,0,0,.03);
+    }
+    .topbar .container{ width:min(1200px, 92vw); display:flex; align-items:center; justify-content:space-between; }
+    .brand{ display:flex; align-items:center; gap:.75rem; text-decoration:none; color:#fff; }
+    .brand-mark{ width:36px; height:36px; border-radius:10px; background:var(--accent); display:grid; place-items:center; font-weight:800; box-shadow: inset 0 -4px 0 rgba(0,0,0,.1); }
+    .brand-mark span{ font-size:20px; color:#fff; }
+    .brand-name{ font-weight:700; letter-spacing:.3px; }
+
+    .actions{ display:flex; align-items:center; gap:18px; }
+    .icon-btn{ width:36px; height:36px; border-radius:50%; display:grid; place-items:center; border:1px solid rgba(255,255,255,.14); background:transparent; cursor:pointer; transition:transform .12s ease, background .2s ease; text-decoration:none; color:inherit; }
+    .icon-btn:hover{ background:rgba(255,255,255,.1); transform:translateY(-1px); }
+    .icon-btn:disabled{ opacity:0.5; cursor:not-allowed; }
+    .icon-btn:disabled:hover{ background:transparent; transform:none; }
+    .icon{ width:20px; height:20px; fill:none; stroke:#ff7ad0; stroke-width:2; }
+
+    /* Main Content */
+    .main{ width:min(1200px, 92vw); margin:0 auto; padding:32px 0; }
+
+    /* Two Column Layout */
+    .cart-layout{ display: grid; grid-template-columns: 1fr 400px; gap: 32px; align-items: start; }
+
+    /* Section Titles */
+    .section-title{ font-size: 2.5rem; font-weight: 400; color: var(--brand-ink); margin-bottom: 24px; }
+
+    /* Cart Items */
+    .cart-container{ display:grid; gap:20px; }
+    .cart-item{ 
+      background:var(--brand-ink); 
+      border-radius:var(--radius); 
+      padding:28px; 
+      box-shadow:var(--shadow); 
+      display:flex; 
+      align-items:stretch; 
+      gap:24px;
+      transition: transform .12s ease, box-shadow .2s ease;
+      color: #fff;
+      min-height: 200px;
+    }
+    .cart-item:hover{ transform:translateY(-2px); box-shadow:0 10px 35px rgba(20,10,50,.15); }
+
+    .item-details{ flex:1; display: flex; flex-direction: column; justify-content: space-between; }
+    .item-name{ font-size:1.4rem; font-weight:700; color:#fff; margin-bottom:12px; }
+    .item-info{ font-size:1.1rem; color:#b8a9ff; margin-bottom:8px; }
+    .item-price{ font-size:1.6rem; font-weight:800; color:#fff; margin-top:12px; }
+
+    .item-image-section{ 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      gap: 12px;
+      min-width: 180px;
+    }
+
+    .item-image{ 
+      width:180px; 
+      height:180px; 
+      border-radius:12px; 
+      object-fit:cover; 
+      background:var(--bg);
+      flex-shrink:0;
+    }
+
+    .remove-btn{ 
+      padding:10px 18px; 
+      border:none; 
+      border-radius:10px; 
+      background:#ff4757; 
+      color:#fff; 
+      font-weight:600; 
+      font-size:1rem;
+      cursor:pointer; 
+      transition: background .2s ease, transform .12s ease;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      justify-content: center;
+      width: 100%;
+    }
+    .remove-btn:hover{ background:#ff3742; transform:translateY(-1px); }
+    .remove-btn svg{ width:18px; height:18px; }
+
+    /* Summary */
+    .cart-summary{ 
+      background:var(--brand-ink); 
+      color:#fff; 
+      border-radius:var(--radius); 
+      padding:32px; 
+      text-align:left;
+      position: sticky;
+      top: 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .summary-title{ font-size:1.8rem; font-weight:700; margin-bottom:24px; text-align:center; }
+    .summary-row{ display:flex; justify-content:space-between; margin-bottom:16px; font-size:1.2rem; width: 100%; }
+    .summary-total{ border-top:1px solid rgba(255,255,255,.2); padding-top:20px; margin-top:20px; font-size:1.6rem; font-weight:800; }
+
+    .checkout-btn{ 
+      width:100%; 
+      padding:18px; 
+      border:none; 
+      border-radius:12px; 
+      background:var(--accent); 
+      color:#fff; 
+      font-size:1.2rem; 
+      font-weight:700; 
+      cursor:pointer; 
+      margin-top:28px;
+      transition: background .2s ease, transform .12s ease;
+    }
+    .checkout-btn:hover{ background:#ff2ca3; transform:translateY(-1px); }
+    .checkout-btn:disabled{ background:#6b6b7a; cursor:not-allowed; transform:none; }
+    .checkout-btn:disabled:hover{ background:#6b6b7a; transform:none; }
+
+    .summary-note{ margin-top: 16px; font-size: 0.9rem; opacity: 0.8; text-align: center; }
+    .cart-summary.hidden{ display: none; }
+    .summary-content{ width: 100%; }
+
+    /* Empty Cart */
+    .empty-cart{ 
+      text-align:center; 
+      padding:64px 32px; 
+      background:var(--card); 
+      border-radius:var(--radius); 
+      box-shadow:var(--shadow);
+      grid-column: 1 / -1;
+    }
+    .empty-cart h3{ color:var(--brand-ink); font-size:1.5rem; margin-bottom:16px; }
+    .empty-cart p{ color:var(--muted); margin-bottom:24px; }
+    .empty-cart .btn{ 
+      display:inline-block; 
+      padding:12px 24px; 
+      background:var(--brand); 
+      color:#fff; 
+      text-decoration:none; 
+      border-radius:12px; 
+      font-weight:600;
+      transition: background .2s ease;
+    }
+    .empty-cart .btn:hover{ background:#5a1fe6; }
+
+    /* Error/Loading States */
+    .error-message, .loading{ 
+      text-align:center; 
+      padding:48px 32px; 
+      background:var(--card); 
+      border-radius:var(--radius); 
+      box-shadow:var(--shadow);
+      grid-column: 1 / -1;
+    }
+    .error-message{ color:#ff4757; }
+    .loading{ color:var(--muted); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .cart-layout{ grid-template-columns: 1fr; gap: 24px; }
+      .cart-item{ flex-direction:column; text-align:center; align-items: center; }
+      .item-image-section{ order: 0; margin-bottom:16px; }
+      .item-details{ order: 1; text-align: left; }
+      .cart-summary{ position: static; min-height: inherit; }
+      .section-title{ text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Topbar - Idêntico ao events.html -->
+  <header class="topbar" role="banner">
+    <div class="container">
+      <a href="/" class="brand" aria-label="Página inicial PulseStage">
+        <div class="brand-mark" aria-hidden="true"><span>P</span></div>
+        <div class="brand-name">PulseStage</div>
+      </a>
+      <div class="actions" role="toolbar" aria-label="Ações">
+        <a href="/events" class="icon-btn" aria-label="Buscar eventos">
+          <svg class="icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <a href="/cart" class="icon-btn" aria-label="Carrinho">
+          <svg class="icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 12.39a2 2 0 0 0 2 1.61h7.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <div class="cart-layout">
+      <div class="cart-section">
+        <h2 class="section-title">Carrinho</h2>
+        <div id="cart-container" class="cart-container">
+          <div class="loading">Carregando itens do carrinho...</div>
+        </div>
+      </div>
+      
+      <div class="summary-section">
+        <h2 class="section-title">Pagamento</h2>
+        <div id="cart-summary" class="cart-summary hidden">
+          <div class="summary-content">
+            <h3 class="summary-title">Finalizar Compra</h3>
+            <div class="summary-row">
+              <span>Subtotal:</span>
+              <span id="subtotal">R$ 0,00</span>
+            </div>
+            <div class="summary-row">
+              <span>Taxa de serviço (1%):</span>
+              <span id="service-fee">R$ 0,00</span>
+            </div>
+            <div class="summary-row summary-total">
+              <span>Total:</span>
+              <span id="total">R$ 0,00</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">
+              Finalizar Compra
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Configuração da API
+    const API_URL = '/api/cart/';
+
+    // Função para formatar moeda brasileira
+    function formatCurrency(value) {
+      return new Intl.NumberFormat('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      }).format(value);
+    }
+
+    // Função para carregar itens do carrinho
+    async function loadCart() {
+      try {
+        const response = await fetch(API_URL, {headers:{'Accept':'application/json'}});
+        if(!response.ok) throw new Error('HTTP '+response.status);
+        const cartItems = await response.json();
+        console.log('Cart items loaded:', cartItems);
+        renderCart(cartItems);
+      } catch (error) {
+        console.error('Error loading cart:', error);
+        showErrorMessage('Erro ao carregar carrinho. Tente novamente.');
+      }
+    }
+
+    // Função para renderizar o carrinho
+    function renderCart(cartItems) {
+      const container = document.getElementById('cart-container');
+      
+      if (cartItems && cartItems.length > 0) {
+        let total = 0;
+        const itemsHtml = cartItems.map(item => {
+          const price = parseFloat(item.price || item.value || 0);
+          const quantity = parseInt(item.qtd || item.quantity || 1);
+          const itemTotal = price * quantity;
+          total += itemTotal;
+          
+          return `
+            <article class="cart-item">
+              <div class="item-details">
+                <div class="item-name">${item.event_name || item.name || 'Evento'}</div>
+                <div class="item-info">Data: ${item.date || 'Data não informada'}</div>
+                <div class="item-info">Local: ${item.localization || item.location || 'Local não informado'}</div>
+                ${item.local ? `<div class="item-info">Setor: ${item.local}${item.lote ? ` - Lote ${item.lote}` : ''}</div>` : ''}
+                <div class="item-info">Quantidade: ${quantity}</div>
+                ${item.meia ? '<div class="item-info">Meia-entrada</div>' : ''}
+                <div class="item-price">${formatCurrency(itemTotal)}</div>
+              </div>
+              <div class="item-image-section">
+                <img src="${item.image || 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDE4MCAxODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiBmaWxsPSIjRjZGNEZGIi8+CjxwYXRoIGQ9Ik05MCA0NUM5NS4yIDQ1IDEwMyA1Mi44IDEwNyA1OEMxMTEgNjMuMiAxMDMgNzEgOTAgNzFDNzYuOCA3MSA2OSA2My4yIDczIDU4Qzc3IDUyLjggODQuOCA0NSA5MCA0NVoiIGZpbGw9IiNFMkU4RjAiLz4KPHA+dGggZD0iTTQ1IDEyNkgxMzVMMTI2IDEwOEg2M0w0NSAxMjZaIiBmaWxsPSIjRTJFOEYwIi8+Cjwvc3ZnPgo='}" alt="${item.event_name || item.name}" class="item-image" loading="lazy" />
+                <button onclick="removeFromCart(${item.id})" class="remove-btn" aria-label="Remover ${item.event_name || item.name} do carrinho">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="m19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2 2v2"></path>
+                    <line x1="10" y1="11" x2="10" y2="17"></line>
+                    <line x1="14" y1="11" x2="14" y2="17"></line>
+                  </svg>
+                  Remover
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+        
+        container.innerHTML = itemsHtml;
+        
+        // Mostrar e atualizar resumo
+        const summaryElement = document.getElementById('cart-summary');
+        summaryElement.classList.remove('hidden');
+        updateSummary(total, true);
+      } else {
+        container.innerHTML = `
+          <div class="empty-cart">
+            <h3>Seu carrinho está vazio</h3>
+            <p>Adicione alguns eventos incríveis ao seu carrinho!</p>
+            <a href="/" class="btn">Ver Eventos</a>
+          </div>
+        `;
+        // Mostrar resumo mesmo quando vazio
+        const summaryElement = document.getElementById('cart-summary');
+        summaryElement.classList.remove('hidden');
+        updateSummary(0, false);
+      }
+    }
+
+    // Função para atualizar o resumo
+    function updateSummary(subtotal, hasItems = true) {
+      const serviceFee = subtotal * 0.01; // Taxa de 1%
+      const total = subtotal + serviceFee;
+
+      document.getElementById('subtotal').textContent = formatCurrency(subtotal);
+      document.getElementById('service-fee').textContent = formatCurrency(serviceFee);
+      document.getElementById('total').textContent = formatCurrency(total);
+      
+      // Atualizar botão baseado no estado do carrinho
+      const checkoutBtn = document.querySelector('.checkout-btn');
+      if (hasItems) {
+        checkoutBtn.disabled = false;
+        checkoutBtn.textContent = 'Finalizar Compra';
+      } else {
+        checkoutBtn.disabled = true;
+        checkoutBtn.textContent = 'Adicione itens ao carrinho';
+      }
+    }
+
+    // Função para mostrar mensagem de erro
+    function showErrorMessage(message) {
+      const container = document.getElementById('cart-container');
+      const summaryElement = document.getElementById('cart-summary');
+      container.innerHTML = `
+        <div class="error-message">
+          <h3>${message}</h3>
+          <button onclick="loadCart()" class="btn" style="margin-top: 16px;">
+            Tentar Novamente
+          </button>
+        </div>
+      `;
+      // Mostrar resumo mesmo com erro
+      summaryElement.classList.remove('hidden');
+      updateSummary(0, false);
+    }
+
+    // Função para remover item do carrinho
+    async function removeFromCart(itemId) {
+      if (!confirm('Tem certeza que deseja remover este item do carrinho?')) {
+        return;
+      }
+      
+      try {
+        const response = await fetch(`/api/cart/${itemId}`, {
+          method: 'DELETE'
+        });
+        
+        if (response.ok) {
+          loadCart(); // Recarregar carrinho
+        } else {
+          const errorData = await response.json().catch(() => ({}));
+          alert(`Erro ao remover item: ${errorData.message || 'Erro desconhecido'}`);
+        }
+      } catch (error) {
+        console.error('Error removing from cart:', error);
+        alert('Erro ao conectar com o servidor. Tente novamente.');
+      }
+    }
+
+    // Função para finalizar compra
+    function checkout() {
+      alert('Funcionalidade de checkout não implementada!');
+    }
+
+    // Carregar carrinho quando a página carregar
+    document.addEventListener('DOMContentLoaded', loadCart);
+  </script>
+</body>
+</html>

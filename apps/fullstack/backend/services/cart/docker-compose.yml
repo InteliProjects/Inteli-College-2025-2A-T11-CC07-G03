@@ -1,0 +1,53 @@
+services:
+  dynamodb-local:
+    command: "-jar DynamoDBLocal.jar -sharedDb -dbPath ./data"
+    image: "amazon/dynamodb-local:latest"
+    container_name: dynamodb-local
+    ports:
+      - "8000:8000"
+    volumes:
+      - "./docker/dynamodb:/home/dynamodblocal/data"
+    working_dir: /home/dynamodblocal
+
+  list_cart:
+    build: ./list
+    container_name: list_cart
+    ports:
+      - "4001:4001"
+    env_file:
+      - ./.env
+    depends_on:
+      - dynamodb-local
+
+  create_cart:
+    build: ./create
+    container_name: create_cart
+    ports:
+      - "4002:4002"
+    env_file:
+      - ./.env
+    depends_on:
+      - dynamodb-local
+
+  update_cart:
+    build: ./update
+    container_name: update_cart
+    ports:
+      - "4003:4003"
+    env_file:
+      - ./.env
+    depends_on:
+      - dynamodb-local
+
+  delete_cart:
+    build: ./delete
+    container_name: delete_cart
+    ports:
+      - "4004:4004"
+    env_file:
+      - ./.env
+    depends_on:
+      - dynamodb-local
+
+volumes:
+  dynamodb_data:

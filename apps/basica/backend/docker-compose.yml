@@ -1,0 +1,49 @@
+# Docker Compose para aplicação backend com Nginx
+#
+# Este arquivo orquestra os serviços backend da aplicação
+# em ambiente de produção usando containers Docker com Nginx como proxy reverso.
+#
+# Serviços incluídos:
+# - nginx: Proxy reverso e servidor web
+# - app: Aplicação Flask API
+#
+# Autor: Grupo 03 - CC07 - 2025-2A-T11
+# Data: Agosto 2025
+
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: pulse_stage_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - app
+    networks:
+      - backend-net
+
+  app:
+    build: .
+    container_name: pulse_stage_backend
+    restart: unless-stopped
+    environment:
+      - DB_HOST=${DB_HOST:-pulse-stage-db.cluster-xyz.us-east-1.rds.amazonaws.com}
+      - DB_USER=${DB_USER:-admin}
+      - DB_PASSWORD=${DB_PASSWORD:-password123}
+      - DB_NAME=${DB_NAME:-pulse_stage}
+      - DB_PORT=${DB_PORT:-5432}
+    expose:
+      - "8000"
+    volumes:
+      - ./app:/app/app
+      - ./wsgi.py:/app/wsgi.py
+      - ./app/migrations/seed.py:/app/seed.py
+    command: gunicorn --bind 0.0.0.0:8000 wsgi:app
+    networks:
+      - backend-net
+
+networks:
+  backend-net:
+    driver: bridge

@@ -1,0 +1,35 @@
+# Docker Compose para Desenvolvimento - Frontend Pulse Stage
+# 
+# Este arquivo configura o ambiente de desenvolvimento,
+# executando apenas a aplicação Flask em modo debug.
+#
+# Autor: Grupo 03 - CC07 - 2025-2A-T11
+# Data: Agosto 2025
+
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: frontend-dev
+    ports:
+      - "3000:3000"
+    environment:
+      - FLASK_ENV=development
+      - FLASK_DEBUG=1
+      - ENVIRONMENT=dev
+    volumes:
+      - ./app:/app/app  # Hot reload para desenvolvimento
+      - ./wsgi.py:/app/wsgi.py
+    restart: unless-stopped
+    command: >
+      sh -c "pip install flask[dev] &&
+             gunicorn --bind 0.0.0.0:3000 --reload --log-level debug --access-logfile - --error-logfile - wsgi:app"
+    networks:
+      - frontend-dev-network
+
+networks:
+  frontend-dev-network:
+    driver: bridge

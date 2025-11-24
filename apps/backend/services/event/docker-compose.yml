@@ -1,0 +1,24 @@
+services:
+  events:
+    build: ./list
+    container_name: list
+    ports:
+      - "3005:3005"
+    env_file:
+      - ./.env
+    restart: unless-stopped
+
+  db:
+    image: postgres:15
+    container_name: event_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: eventpostgres
+      POSTGRES_DB: event-db
+    ports:
+      - "5432"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+volumes:
+  pgdata:

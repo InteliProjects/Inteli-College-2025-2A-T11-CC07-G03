@@ -1,0 +1,47 @@
+# Docker Compose para aplicação frontend
+#
+# Este arquivo orquestra os serviços frontend da aplicação
+# em ambiente de desenvolvimento usando containers Docker.
+#
+# Serviços incluídos:
+# - nginx: Proxy reverso e servidor web
+# - frontend: Aplicação Flask para servir páginas HTML
+#
+# Autor: Grupo 03 - CC07 - 2025-2A-T11
+# Data: Agosto 2025
+
+services:
+
+  nginx:
+    image: nginx:alpine
+    container_name: pulse_stage_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - frontend
+    networks:
+      - frontend-net
+
+  frontend:
+    build: .
+    container_name: pulse_stage_frontend
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+      - FLASK_ENV=development
+      - FLASK_DEBUG=1
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./app:/app/app
+      - ./wsgi.py:/app/wsgi.py
+    command: gunicorn --reload --bind 0.0.0.0:3000 wsgi:app
+    networks:
+      - frontend-net
+
+networks:
+  frontend-net:
+    driver: bridge

@@ -1,0 +1,9 @@
+db_username = "postgres"
+db_password = "postgrespassword"
+bastion_key_name = "key-aws"
+asg_key_name = "key-aws"
+k6_key_name = "key-aws"
+allowed_ips = ["162.120.186.81/32"]
+rds_host="database-1.c5ameogey4oq.us-east-1.rds.amazonaws.com"
+rds_port = 5432
+lambda_exec_role_arn = "arn:aws:iam::730335312012:role/LabRole"
